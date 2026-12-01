@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Os 4 Casos do Alemão | Guia Visual para Iniciantes</title>
+  <meta name="description" content="Entenda Nominativ, Akkusativ, Dativ e Genitiv de forma visual e intuitiva com explicações em português pensadas para brasileiros.">
+  <meta property="og:title" content="Os 4 Casos do Alemão | Guia Visual para Iniciantes">
+  <meta property="og:description" content="Guia visual definitivo para dominar os casos do alemão de forma simples e prática.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0d1b2a">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Os 4 Casos do Alemão | Guia Visual para Iniciantes">
+  <meta name="twitter:description" content="Entenda os quatro casos do alemão de forma visual e intuitiva, com explicações em português para brasileiros.">
+  <meta property="og:image" content="https://gilsonleite.com/ebook-por-dentro/Capa_Os_4_Casos.png">
+  
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  
+  <style>
+    :focus-visible { outline: 3px solid #ffcc00; outline-offset: 4px; }
+    img { max-width: 100%; height: auto; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+    :root {
+      --primary-navy: #0d1b2a;
+      --navy-light: #1b263b;
+      --accent-yellow: #ffcc00;
+      --accent-yellow-hover: #e6b800;
+      --bg-cream: #fdfbf7;
+      --bg-cream-card: #f4efe6;
+      --text-dark: #111827;
+      --text-secondary: #4b5563;
+      --text-light: #9ca3af;
+      --case-red: #ef4444;
+      --case-green: #10b981;
+      --case-purple: #8b5cf6;
+      --case-blue: #3b82f6;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--primary-navy);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    /* Utility classes */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-yellow);
+      color: var(--primary-navy);
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 1.15rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px -5px rgba(255, 204, 0, 0.4);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      text-align: center;
+      width: 100%;
+      max-width: 480px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-cta:hover {
+      background-color: var(--accent-yellow-hover);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 15px 30px -5px rgba(255, 204, 0, 0.6);
+    }
+
+    .btn-cta:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      padding: 5rem 0 6rem;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1.1fr;
+        gap: 4rem;
+      }
+    }
+
+    .hero-mockup-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-mockup {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      transform: perspective(1000px) rotateY(-5deg) rotateX(3deg);
+      transition: transform 0.5s ease;
+    }
+
+    .hero-mockup:hover {
+      transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      color: #ffffff;
+    }
+
+    .hero-content h1 span {
+      color: var(--accent-yellow);
+    }
+
+    .hero-content p {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      color: #d1d5db;
+      margin-bottom: 2rem;
+      max-width: 60ch;
+    }
+
+    .hero-benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #f3f4f6;
+    }
+
+    .icon-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: rgba(255, 204, 0, 0.15);
+      color: var(--accent-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Problem Section */
+    .problem-section {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--primary-navy);
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      text-align: center;
+      color: var(--text-secondary);
+      max-width: 65ch;
+      margin: 0 auto 3.5rem;
+    }
+
+    .problem-card {
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      max-width: 850px;
+      margin: 0 auto;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .problem-card p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .problem-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .problem-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .problem-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background-color: var(--bg-cream-card);
+      padding: 1.25rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+      color: var(--primary-navy);
+    }
+
+    .check-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #fee2e2;
+      color: var(--case-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .problem-banner {
+      background-color: var(--accent-yellow);
+      color: var(--primary-navy);
+      padding: 1.5rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(255, 204, 0, 0.2);
+    }
+
+    /* Curriculum Section */
+    .curriculum-section {
+      background-color: #ffffff;
+      color: var(--text-dark);
+      padding: 6rem 0;
+    }
+
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .curriculum-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .curriculum-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .curriculum-card {
+      background-color: var(--bg-cream);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .curriculum-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+      border-color: var(--accent-yellow);
+    }
+
+    .curriculum-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: rgba(13, 27, 42, 0.08);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .curriculum-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-navy);
+      margin-bottom: 0.75rem;
+    }
+
+    .curriculum-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .card-indicator {
+      width: 40px;
+      height: 4px;
+      border-radius: 2px;
+      margin-top: 1.5rem;
+    }
+
+    /* Inside Section / Gallery */
+    .inside-section {
+      background-color: var(--primary-navy);
+      color: #ffffff;
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-item {
+      background-color: var(--navy-light);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 1.5rem;
+      font-weight: 600;
+      font-size: 1.05rem;
+      text-align: center;
+      color: #f3f4f6;
+    }
+
+    /* Author Section */
+    .author-section {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      padding: 6rem 0;
+    }
+
+    .author-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .author-container {
+        grid-template-columns: 280px 1fr;
+        padding: 4rem;
+      }
+    }
+
+    .author-image-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    .author-image {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-yellow);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .author-content h3 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 1.25rem;
+    }
+
+    .author-content p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    /* What you receive */
+    .receive-section {
+      background-color: #ffffff;
+      color: var(--text-dark);
+      padding: 6rem 0;
+    }
+
+    .receive-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 3rem auto 0;
+    }
+
+    @media (min-width: 768px) {
+      .receive-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .receive-item {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      background-color: var(--bg-cream);
+      padding: 1.5rem;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,0.04);
+      font-weight: 600;
+      color: var(--primary-navy);
+      font-size: 1.05rem;
+    }
+
+    .receive-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: rgba(16, 185, 129, 0.15);
+      color: var(--case-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Offer Section */
+    .offer-section {
+      background: linear-gradient(135deg, var(--primary-navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      padding: 7rem 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .offer-card {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 28px;
+      padding: 4rem 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    }
+
+    .offer-badge {
+      display: inline-block;
+      background-color: rgba(255, 204, 0, 0.15);
+      color: var(--accent-yellow);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .offer-price-wrapper {
+      margin: 2rem 0;
+    }
+
+    .offer-price-label {
+      font-size: 1.05rem;
+      color: #9ca3af;
+      margin-bottom: 0.5rem;
+    }
+
+    .offer-price {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 800;
+      color: var(--accent-yellow);
+      line-height: 1;
+    }
+
+    .offer-price span {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #d1d5db;
+    }
+
+    .offer-cta-wrapper {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Final CTA Section */
+    .final-cta {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      padding: 6rem 0;
+      text-align: center;
+    }
+
+    .final-cta-container {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 1.25rem;
+    }
+
+    .final-cta p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+    }
+
+    .final-cta-btn {
+      display: inline-flex;
+      margin: 0 auto;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #070f18;
+      color: #6b7280;
+      padding: 3rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <header class="hero" id="ls-1-1796075810601">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-mockup-wrapper">
+          <img alt="Mockup E-book Os 4 Casos do Alemão" class="hero-mockup" id="ls-2-1796075810602" src="https://gilsonleite.com/ebook-por-dentro/Capa_Os_4_Casos.png" decoding="async">
+        </div>
+        <div class="hero-content">
+          <h1 id="ls-3-1796075810602">Os 4 Casos do Alemão finalmente <span id="ls-4-1796075810602">fazem sentido!</span>
+</h1>
+          <p id="ls-5-1796075810602">Entenda Nominativ, Akkusativ, Dativ e Genitiv de forma visual e intuitiva, com explicações em português pensadas para brasileiros.</p>
+          
+          <div class="hero-benefits">
+            <div class="hero-benefit-item" id="ls-6-1796075810602">
+              <div class="icon-badge">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              Explicações claras e diretas ao ponto
+            </div>
+            <div class="hero-benefit-item" id="ls-7-1796075810602">
+              <div class="icon-badge">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              Abordagem visual inovadora para fixação rápida
+            </div>
+            <div class="hero-benefit-item" id="ls-8-1796075810602">
+              <div class="icon-badge">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              Exercícios práticos com gabarito comentado
+            </div>
+          </div>
+
+          <a href="https://pay.hotmart.com/D108737866L?hotfeature=51" target="_blank" rel="noopener noreferrer" class="btn-cta" id="ls-9-1796075810602">
+            QUERO O MEU E-BOOK AGORA
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROBLEM IDENTIFICATION SECTION -->
+  <section class="problem-section" id="ls-10-1796075810603">
+    <div class="container">
+      <h2 class="section-title" id="ls-11-1796075810603">Você também sente que os casos do alemão são difíceis de entender?</h2>
+      <p class="section-subtitle" id="ls-12-1796075810603">Você aprende uma regra, tenta memorizar uma tabela e, quando encontra uma frase diferente, tudo parece confuso novamente.</p>
+      
+      <div class="problem-card">
+        <p id="ls-13-1796075810603">Identifique se você passa por alguma destas situações no dia a dia:</p>
+        
+        <div class="problem-list">
+          <div class="problem-item" id="ls-14-1796075810603">
+            <div class="check-icon">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </div>
+            Por que der muda para den?
+          </div>
+          <div class="problem-item" id="ls-15-1796075810603">
+            <div class="check-icon">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </div>
+            Quando devo usar dem?
+          </div>
+          <div class="problem-item" id="ls-16-1796075810603">
+            <div class="check-icon">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </div>
+            Como saber se uma frase está no Dativ ou Akkusativ?
+          </div>
+          <div class="problem-item" id="ls-17-1796075810604">
+            <div class="check-icon">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </div>
+            Por que os artigos, pronomes e adjetivos mudam?
+          </div>
+        </div>
+
+        <div class="problem-banner" id="ls-18-1796075810604">
+          Se essas dúvidas fazem parte do seu aprendizado, este guia foi pensado para ajudar você a enxergar a lógica por trás dessas mudanças, de forma simples e prática.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRICULUM / WHAT YOU WILL LEARN -->
+  <section class="curriculum-section" id="ls-19-1796075810604">
+    <div class="container">
+      <h2 class="section-title" id="ls-20-1796075810604">O que você vai aprender</h2>
+      <p class="section-subtitle" id="ls-21-1796075810604">Um roteiro completo estruturado em 8 pilares fundamentais para você dominar a estrutura gramatical do alemão.</p>
+      
+      <div class="curriculum-grid">
+        <div class="curriculum-card">
+          <div>
+            <div class="curriculum-number">01</div>
+            <h3 id="ls-22-1796075810604">Artigos definidos e indefinidos</h3>
+            <p id="ls-23-1796075810604">Domine o uso correto dos artigos em todas as suas variações de gênero e caso.</p>
+          </div>
+          <div class="card-indicator" style="background-color: var(--case-blue);"></div>
+        </div>
+
+        <div class="curriculum-card">
+          <div>
+            <div class="curriculum-number">02</div>
+            <h3 id="ls-24-1796075810604">Negação com kein</h3>
+            <p id="ls-25-1796075810604">Aprenda quando e como utilizar o kein corretamente para negar substantivos.</p>
+          </div>
+          <div class="card-indicator" style="background-color: var(--case-red);"></div>
+        </div>
+
+        <div class="curriculum-card">
+          <div>
+            <div class="curriculum-number">03</div>
+            <h3 id="ls-26-1796075810604">Pronomes possessivos</h3>
+            <p id="ls-27-1796075810604">Entenda a declinação dos pronomes de posse em concordância com os casos.</p>
+          </div>
+          <div class="card-indicator" style="background-color: var(--case-purple);"></div>
+        </div>
+
+        <div class="curriculum-card">
+          <div>
+            <div class="curriculum-number">04</div>
+            <h3 id="ls-28-1796075810604">Pronomes pessoais</h3>
+            <p id="ls-29-1796075810604">Navegue com segurança entre Nominativ, Akkusativ e Dativ nos pronomes.</p>
+          </div>
+          <div class="card-indicator" style="background-color: var(--case-green);"></div>
+        </div>
+
+        <div class="curriculum-card">
+          <div>
+            <div class="curriculum-number">05</div>
+            <h3 id="ls-30-1796075810605">Declinação dos adjetivos</h3>
+            <p id="ls-31-1796075810605">Descubra as regras exatas que regem os finais dos adjetivos na frase.</p>
+          </div>
+          <div class="card-indicator" style="background-color: var(--case-blue);"></div>
+        </div>
+
+        <div class="curriculum-card">
+          <div>
+            <div class="curriculum-number">06</div>
+            <h3 id="ls-32-1796075810605">Preposições e os 4 casos</h3>
+            <p id="ls-33-1796075810605">Identifique quais preposições exigem Akkusativ, Dativ, Genitiv ou ambos.</p>
+          </div>
+          <div class="card-indicator" style="background-color: var(--case-red);"></div>
+        </div>
+
+        <div class="curriculum-card">
+          <div>
+            <div class="curriculum-number">07</div>
+            <h3 id="ls-34-1796075810605">Expressões de tempo</h3>
+            <p id="ls-35-1796075810605">Saiba estruturar frases temporais precisas sem confusão de casos.</p>
+          </div>
+          <div class="card-indicator" style="background-color: var(--case-purple);"></div>
+        </div>
+
+        <div class="curriculum-card">
+          <div>
+            <div class="curriculum-number">08</div>
+            <h3 id="ls-36-1796075810605">Declinação em N – N-Deklination</h3>
+            <p id="ls-37-1796075810605">Entenda o grupo especial de substantivos masculinos que ganham -n ou -en.</p>
+          </div>
+          <div class="card-indicator" style="background-color: var(--case-green);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIDE THE E-BOOK GALLERY -->
+  <section class="inside-section" id="ls-38-1796075810605">
+    <div class="container">
+      <h2 class="section-title" style="color: #ffffff;" id="ls-39-1796075810605">Veja por dentro do e-book</h2>
+      <p class="section-subtitle" style="color: #9ca3af;" id="ls-40-1796075810605">Conheça o design visual, tabelas intuitivas e diagramação pensada para acelerar o seu entendimento.</p>
+      
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img alt="Prévia página 1 do e-book" id="ls-41-1796075810605" src="https://gilsonleite.com/ebook-por-dentro/Previa_1.jpg" loading="lazy" decoding="async">
+          <div class="gallery-caption" id="ls-42-1796075810605">Esquemas visuais intuitivos</div>
+        </div>
+        <div class="gallery-item">
+          <img alt="Prévia página 2 do e-book" id="ls-43-1796075810605" src="https://gilsonleite.com/ebook-por-dentro/Previa_3.jpg" loading="lazy" decoding="async">
+          <div class="gallery-caption" id="ls-44-1796075810605">Tabelas comparativas claras</div>
+        </div>
+        <div class="gallery-item">
+          <img alt="Prévia página 3 do e-book" id="ls-45-1796075810605" src="https://gilsonleite.com/ebook-por-dentro/Previa_5.jpg" loading="lazy" decoding="async">
+          <div class="gallery-caption" id="ls-46-1796075810605">Exercícios práticos com gabarito</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT THE AUTHOR -->
+  <section class="author-section" id="ls-47-1796075810605">
+    <div class="container">
+      <div class="author-container">
+        <div class="author-image-wrapper">
+          <img alt="Autor do e-book" class="author-image" id="ls-48-1796075810606" src="https://gilsonleite.com/images/photo_about.png" loading="lazy" decoding="async">
+        </div>
+        <div class="author-content">
+          <h3 id="ls-49-1796075810606">Sobre o autor</h3>
+          <p id="ls-50-1796075810606">Estudei alemão do nível A1 ao C1 na BIBIS, em Bielefeld, na Alemanha, e tive experiências profissionais utilizando o idioma na Alemanha e no Brasil.</p>
+          <p id="ls-51-1796075810606">Também atuei como professor de alemão em São Paulo, ensinando alunos dos níveis A1 ao B2.</p>
+          <p id="ls-52-1796075810606">Este guia é o resultado dessa trajetória e da experiência com as principais dificuldades que brasileiros enfrentam ao aprender alemão.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU RECEIVE -->
+  <section class="receive-section" id="ls-53-1796075810606">
+    <div class="container">
+      <h2 class="section-title" id="ls-54-1796075810606">O que você recebe ao adquirir o guia</h2>
+      <p class="section-subtitle" id="ls-55-1796075810606">Tudo o que você precisa para começar a estudar imediatamente após a confirmação do pagamento.</p>
+      
+      <div class="receive-grid">
+        <div class="receive-item" id="ls-56-1796075810606">
+          <div class="receive-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          E-book digital em formato PDF de alta qualidade
+        </div>
+        <div class="receive-item" id="ls-57-1796075810606">
+          <div class="receive-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          Acesso imediato após a confirmação da compra
+        </div>
+        <div class="receive-item" id="ls-58-1796075810606">
+          <div class="receive-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          Estude no seu próprio ritmo, onde e quando quiser
+        </div>
+        <div class="receive-item" id="ls-59-1796075810606">
+          <div class="receive-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          Explicações detalhadas em português
+        </div>
+        <div class="receive-item" id="ls-60-1796075810606">
+          <div class="receive-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          Exemplos práticos aplicados ao cotidiano
+        </div>
+        <div class="receive-item" id="ls-61-1796075810607">
+          <div class="receive-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          Exercícios com gabarito para fixação
+        </div>
+        <div class="receive-item" style="grid-column: 1 / -1; justify-content: center;" id="ls-62-1796075810607">
+          <div class="receive-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          Compra 100% segura e processada pela Hotmart
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER SECTION -->
+  <section class="offer-section" id="oferta">
+    <div class="container">
+      <div class="offer-card">
+        <div class="offer-badge" id="ls-63-1796075810607">OFERTA DE LANÇAMENTO</div>
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem; color: #ffffff;" id="ls-64-1796075810607">Guia Visual: Os 4 Casos do Alemão</h2>
+        <p style="color: #9ca3af; font-size: 1.05rem;" id="ls-65-1796075810607">Acesso completo ao e-book em PDF + Exercícios com gabarito</p>
+        
+        <div class="offer-price-wrapper">
+          <div class="offer-price-label" id="ls-66-1796075810607">Por apenas</div>
+          <div class="offer-price" id="ls-67-1796075810607">R$ 14,90<span id="ls-68-1796075810607"> à vista</span>
+</div>
+        </div>
+
+        <div class="offer-cta-wrapper">
+          <a href="https://pay.hotmart.com/D108737866L?hotfeature=51" target="_blank" rel="noopener noreferrer" class="btn-cta" id="ls-69-1796075810607">
+            QUERO GARANTIR O MEU AGORA
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA SECTION -->
+  <section class="final-cta" id="ls-70-1796075810607">
+    <div class="container">
+      <div class="final-cta-container">
+        <h2 id="ls-71-1796075810607">Chega de tentar decorar tabelas sem entender o que acontece na frase.</h2>
+        <p id="ls-72-1796075810607">Aprenda a enxergar a lógica dos quatro casos do alemão e avance nos seus estudos com mais clareza e confiança.</p>
+        
+        <a href="https://pay.hotmart.com/D108737866L?hotfeature=51" target="_blank" rel="noopener noreferrer" class="btn-cta final-cta-btn" id="ls-73-1796075810607">
+          QUERO APRENDER OS 4 CASOS
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="ls-74-1796075810607">
+    <div class="container">
+      <p id="ls-75-1796075810607">© Os 4 Casos do Alemão. Todos os direitos reservados. Plataforma de pagamento processada com segurança pela Hotmart.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
